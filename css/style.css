@@ -1,0 +1,1002 @@
+
+/* =========================================
+   TOSHIBA SOFTWARE SOLUTIONS
+   LIGHT GREEN AND LIQUID GOLD THEME
+   ========================================= */
+
+
+/* 1. MAIN COLOURS */
+/* Import DM Sans */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root {
+    --bg: #edf5ee;
+    --panel: #ffffff;
+    --panel2: #e5f0e7;
+
+    --line: rgba(24, 83, 55, 0.16);
+
+    --text: #183c2b;
+    --muted: #647b6c;
+
+    --green: #278653;
+    --gold: #bd8c27;
+}
+
+
+/* 2. WEBSITE BACKGROUND */
+
+body {
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 12% 7%,
+            rgba(93, 190, 129, 0.24),
+            transparent 34rem
+        ),
+        radial-gradient(
+            ellipse at 90% 24%,
+            rgba(241, 201, 103, 0.23),
+            transparent 32rem
+        ),
+        linear-gradient(
+            135deg,
+            #f7faf5 0%,
+            #e8f3e9 48%,
+            #fbf6e9 100%
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* 3. HEADER AND NAVIGATION */
+
+.site-header {
+    background: rgba(247, 251, 246, 0.84);
+    border-color: rgba(30, 91, 58, 0.14);
+
+    box-shadow: 0 8px 30px rgba(37, 86, 55, 0.05);
+}
+
+.site-header.scrolled {
+    background: rgba(247, 251, 246, 0.97);
+
+    box-shadow: 0 12px 35px rgba(37, 86, 55, 0.10);
+}
+
+.brand,
+.brand-copy {
+    color: #183c2b;
+}
+
+.brand-mark {
+    color: #1e5738;
+    border-color: #c99b36;
+
+    background: linear-gradient(
+        145deg,
+        rgba(69, 166, 104, 0.16),
+        rgba(233, 190, 82, 0.18)
+    );
+}
+
+.brand-copy small {
+    color: #688071;
+}
+
+.nav-links a {
+    color: #526d5b;
+}
+
+.nav-links a:hover,
+.text-link:hover {
+    color: #21834f;
+}
+
+.nav-links .nav-cta {
+    color: #986d17;
+    border-color: #c99b36;
+
+    background: linear-gradient(
+        110deg,
+        rgba(68, 163, 99, 0.10),
+        rgba(231, 186, 74, 0.18)
+    );
+}
+
+.menu-toggle {
+    color: #1e5738;
+}
+
+
+/* 4. HEADINGS AND TEXT */
+
+h1,
+h2,
+h3 {
+    color: #183c2b;
+}
+
+h1 em,
+h2 em {
+    background: linear-gradient(
+        105deg,
+        #b9861f,
+        #3b9b65 42%,
+        #70bd8a 75%,
+        #d5a83d
+    );
+
+    background-size: 220% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+.hero-intro,
+.about-body,
+.section-heading > p {
+    color: #62796a;
+}
+
+.hero-intro strong {
+    color: #183c2b;
+}
+
+.eyebrow,
+.eyebrow-text,
+.section-label,
+.hero-kicker,
+.hero-meta,
+.visual-caption {
+    color: #718678;
+}
+
+.hero-kicker,
+.eyebrow-text {
+    color: #a77a1c;
+}
+
+
+/* 5. BUTTONS */
+
+.button-primary {
+    color: #173c29;
+
+    background: linear-gradient(
+        115deg,
+        #d9edce,
+        #9bd5aa 38%,
+        #f0d58c
+    );
+
+    box-shadow: 0 9px 28px rgba(88, 150, 91, 0.18);
+}
+
+.button-primary:hover {
+    background: linear-gradient(
+        115deg,
+        #e7f4dc,
+        #b4e3bd 38%,
+        #f6dfa2
+    );
+}
+
+.text-link {
+    color: #a4771c;
+}
+
+
+/* 6. SMALL STATUS INDICATORS */
+
+.pulse,
+.caption-dot,
+.status-dot {
+    background: #36a467;
+
+    box-shadow: 0 0 14px rgba(54, 164, 103, 0.38);
+}
+
+
+/* 7. HERO PHOTO */
+
+.hero-visual {
+    height: 470px;
+}
+
+.hero-photo-wrap {
+    isolation: isolate;
+}
+
+/* Soft green and gold glow behind the photo */
+
+.photo-aura {
+    position: absolute;
+
+    width: 390px;
+    height: 440px;
+
+    border-radius: 48% 52% 45% 55%;
+
+    background: linear-gradient(
+        135deg,
+        rgba(64, 164, 101, 0.28),
+        rgba(233, 190, 76, 0.26)
+    );
+
+    filter: blur(2px);
+    transform: rotate(9deg);
+
+    z-index: -1;
+}
+
+/* The actual profile picture */
+
+.profile-photo-card {
+    position: relative;
+
+    width: min(320px, 78%);
+    height: 420px;
+
+    margin: 0;
+    padding: 7px;
+
+    overflow: hidden;
+
+    border-radius: 165px 165px 28px 28px;
+
+    background: linear-gradient(
+        145deg,
+        #fff8df,
+        #65b77d 45%,
+        #d7aa42 78%,
+        #fff4d4
+    );
+
+    box-shadow:
+        0 28px 65px rgba(35, 87, 53, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.75) inset;
+
+    transform: rotate(1.5deg);
+
+    transition:
+        transform 0.55s,
+        box-shadow 0.4s;
+}
+
+.profile-photo-card:hover {
+    transform: rotate(0) translateY(-6px);
+
+    box-shadow: 0 35px 75px rgba(35, 87, 53, 0.22);
+}
+
+/* Image sizing */
+
+.profile-photo-card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 34%;
+
+    border-radius: 160px 160px 22px 22px;
+}
+
+/* Name displayed at the bottom of the picture */
+
+.profile-photo-card figcaption {
+    position: absolute;
+
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+
+    padding: 12px 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+
+    background: rgba(247, 251, 246, 0.88);
+
+    backdrop-filter: blur(14px);
+
+    color: #183c2b;
+
+    box-shadow: 0 8px 24px rgba(22, 57, 37, 0.12);
+}
+
+.profile-photo-card figcaption strong {
+    display: block;
+    font-size: 11px;
+}
+
+.profile-photo-card figcaption small {
+    display: block;
+
+    color: #6b806f;
+    font-size: 9px;
+}
+
+/* Green indicator beside your name */
+
+.photo-status {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #39a765;
+
+    box-shadow: 0 0 0 4px rgba(57, 167, 101, 0.13);
+}
+
+
+/* 8. FLOATING TECHNOLOGY LABELS */
+
+.float-chip {
+    color: #27563a;
+
+    border: 1px solid rgba(190, 145, 43, 0.4);
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.94),
+        rgba(237, 246, 235, 0.88)
+    );
+
+    box-shadow: 0 12px 32px rgba(44, 92, 57, 0.12);
+
+    backdrop-filter: blur(14px);
+}
+
+.float-chip span {
+    color: #b38424;
+}
+
+.chip-java {
+    top: 54px;
+    right: 0;
+}
+
+.chip-react {
+    bottom: 82px;
+    left: 0;
+}
+
+.chip-web {
+    bottom: 38px;
+    right: 4px;
+}
+
+.chip-web svg {
+    width: 14px;
+    color: var(--green);
+    vertical-align: middle;
+}
+
+.visual-caption {
+    color: #718678;
+}
+
+
+/* 9. ABOUT SECTION */
+
+.section {
+    color: #183c2b;
+}
+
+.section-label span:first-child {
+    color: #a77a1c;
+}
+
+.section-label i {
+    background: linear-gradient(
+        90deg,
+        #3b9b65,
+        #d5a83d
+    );
+}
+
+.about-body .large-copy {
+    color: #294c37;
+}
+
+
+/* 10. STATISTICS */
+
+.stats-row {
+    border-color: var(--line);
+}
+
+.stats-row > div {
+    border-color: var(--line);
+}
+
+.stats-row strong {
+    color: #39945e;
+}
+
+.stats-row .stats-note {
+    color: #647b6c;
+}
+
+
+/* 11. SKILLS AND SERVICES SECTIONS */
+
+.skills-section,
+.services-section {
+    background: linear-gradient(
+        135deg,
+        rgba(224, 241, 226, 0.82),
+        rgba(255, 249, 232, 0.78)
+    );
+
+    border-color: rgba(30, 91, 58, 0.13);
+}
+
+.skill-card {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.92),
+        rgba(234, 245, 234, 0.94)
+    );
+
+    border-color: rgba(38, 119, 72, 0.16);
+
+    box-shadow: 0 12px 32px rgba(38, 92, 55, 0.055);
+}
+
+.skill-card:hover {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e8f5e8
+    );
+
+    border-color: rgba(52, 151, 91, 0.38);
+
+    box-shadow: 0 18px 45px rgba(38, 92, 55, 0.12);
+}
+
+.skill-index {
+    color: #8b9b8e;
+}
+
+.skill-card > svg {
+    color: #bd8c27;
+}
+
+.skill-card p,
+.skills-footnote {
+    color: #687e6e;
+}
+
+.tags span,
+.project-stack span {
+    color: #466650;
+
+    border-color: rgba(38, 119, 72, 0.18);
+
+    background: rgba(255, 255, 255, 0.48);
+}
+
+
+/* 12. PROJECT SECTION */
+
+.project-feature {
+    background: rgba(255, 255, 255, 0.78);
+
+    border-color: rgba(38, 119, 72, 0.16);
+
+    box-shadow: 0 20px 55px rgba(38, 92, 55, 0.08);
+}
+
+.project-art {
+    background: radial-gradient(
+        circle at 48% 43%,
+        #c6e8cb,
+        #e3f1e2 48%,
+        #f7efd9 82%
+    );
+}
+
+.project-art-label {
+    color: #52725b;
+}
+
+.app-preview {
+    box-shadow: 0 25px 60px rgba(39, 75, 48, 0.2);
+}
+
+.project-info > p,
+.project-info li,
+.price-card li {
+    color: #617769;
+}
+
+.project-info .project-disclaimer {
+    color: #7a8c7f;
+}
+
+
+/* 13. PRICING SECTION */
+
+.service-row {
+    border-color: rgba(38, 119, 72, 0.17);
+}
+
+.service-row > b {
+    color: #a77a1c;
+}
+
+.service-row:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(67, 163, 99, 0.10),
+        rgba(212, 169, 68, 0.09),
+        transparent
+    );
+}
+
+.pricing-note {
+    color: #6a806f;
+}
+
+.price-card {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.96),
+        rgba(235, 245, 233, 0.96)
+    );
+
+    border-color: rgba(38, 119, 72, 0.16);
+
+    box-shadow: 0 14px 38px rgba(38, 92, 55, 0.07);
+}
+
+.price-card-featured {
+    background: linear-gradient(
+        145deg,
+        #e5f4e5,
+        #fff6df
+    );
+
+    box-shadow: 0 18px 50px rgba(38, 92, 55, 0.12);
+}
+
+.price-card h3 {
+    color: #183c2b;
+}
+
+.price-desc,
+.price-card small {
+    color: #6b806f;
+}
+
+.price-amount {
+    background: linear-gradient(
+        100deg,
+        #b9861f,
+        #39945e 75%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+.popular-tag {
+    background: linear-gradient(
+        90deg,
+        #3a9b63,
+        #d0a342
+    );
+
+    color: white;
+}
+
+
+/* 14. CONTACT SECTION */
+
+.contact-section {
+    background: linear-gradient(
+        130deg,
+        rgba(222, 241, 225, 0.92),
+        rgba(255, 248, 230, 0.93)
+    );
+
+    border-block: 1px solid rgba(38, 119, 72, 0.14);
+}
+
+.contact-copy > p:not(.eyebrow-text) {
+    color: #63796a;
+}
+
+.contact-direct b,
+.contact-direct a {
+    color: #294d37;
+}
+
+.contact-direct a:hover {
+    color: #a77a1c;
+}
+
+.contact-form label {
+    color: #597361;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    background: rgba(255, 255, 255, 0.84);
+
+    border-color: rgba(38, 119, 72, 0.2);
+
+    color: #183c2b;
+
+    border-radius: 10px;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #91a296;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    background: #ffffff;
+
+    border-color: #4aa66c;
+
+    box-shadow: 0 0 0 3px rgba(74, 166, 108, 0.12);
+}
+
+.form-hint {
+    color: #718678;
+}
+
+
+/* 15. WHATSAPP BUTTON */
+
+.floating-whatsapp {
+    color: #17432c;
+
+    border-color: rgba(48, 142, 83, 0.28);
+
+    background: linear-gradient(
+        120deg,
+        #e7f5e5,
+        #f5e6b8
+    );
+
+    box-shadow: 0 12px 35px rgba(38, 92, 55, 0.16);
+}
+
+.floating-whatsapp svg {
+    color: #278653;
+}
+
+
+/* 16. BACK TO TOP BUTTON */
+
+.back-to-top {
+    background: rgba(248, 251, 245, 0.95);
+
+    color: #a77a1c;
+
+    border-color: rgba(190, 145, 43, 0.38);
+
+    box-shadow: 0 8px 25px rgba(38, 92, 55, 0.12);
+}
+
+.back-to-top:hover {
+    background: #e2f1e2;
+}
+
+
+/* 17. FOOTER */
+
+.site-footer {
+    background: linear-gradient(
+        100deg,
+        #e2f0e3,
+        #fbf5e5,
+        #e5f2e6
+    );
+
+    border-color: rgba(38, 119, 72, 0.16);
+}
+
+.footer-inner p,
+.footer-inner > span {
+    color: #718678;
+}
+
+.footer-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #2c7048;
+
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    border: 1px solid rgba(38, 119, 72, 0.22);
+    border-radius: 30px;
+
+    padding: 9px 14px;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    transition: 0.25s;
+}
+
+.footer-github:hover {
+    background: #ffffff;
+    color: #a77a1c;
+
+    transform: translateY(-2px);
+}
+
+.footer-github svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* 18. MOBILE RESPONSIVENESS */
+
+@media (max-width: 680px) {
+
+    .hero-photo-wrap {
+        height: 390px;
+        margin-top: 30px;
+    }
+
+    .profile-photo-card {
+        width: min(275px, 76%);
+        height: 360px;
+    }
+
+    .photo-aura {
+        width: 300px;
+        height: 350px;
+    }
+
+    .chip-java {
+        right: 0;
+        top: 28px;
+    }
+
+    .chip-react {
+        left: 0;
+        bottom: 55px;
+    }
+
+    .chip-web {
+        right: 0;
+        bottom: 25px;
+    }
+
+    .footer-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-github {
+        order: 3;
+    }
+}
+
+
+/* 19. ACCESSIBILITY
+   Reduce animations for visitors who prefer
+   reduced motion in their device settings.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-photo-card,
+    .footer-github {
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   PREMIUM TYPOGRAPHY DESIGN
+   ========================================= */
+
+
+/* MAIN WEBSITE FONT */
+
+body {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.2px;
+}
+
+
+/* MAIN HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+
+/* MAIN HERO HEADING */
+
+h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.08;
+}
+
+
+/* SECTION HEADINGS */
+
+h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+
+/* SMALLER HEADINGS */
+
+h3 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+
+/* ELEGANT GOLD ITALIC TEXT */
+
+h1 em,
+h2 em {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -1.5px;
+}
+
+
+/* PARAGRAPHS */
+
+p {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: -0.15px;
+}
+
+
+/* NAVIGATION */
+
+.nav-links a {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+
+/* BUTTONS */
+
+button,
+.button-primary,
+.text-link {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+}
+
+
+/* BRAND NAME */
+
+.brand-copy {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.brand-copy small {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* SMALL SECTION LABELS */
+
+.eyebrow,
+.eyebrow-text,
+.section-label,
+.hero-kicker {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* SKILL AND PROJECT TITLES */
+
+.skill-card h3,
+.project-info h3,
+.price-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+
+/* PRICING */
+
+.price-amount {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+
+/* FOOTER */
+
+.site-footer {
+    font-family: 'Manrope', sans-serif;
+}
+
+.footer-github {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+
+/* MOBILE FONT ADJUSTMENTS */
+
+@media (max-width: 680px) {
+
+    h1 {
+        font-size: clamp(38px, 10vw, 54px);
+        letter-spacing: -2px;
+    }
+
+    h2 {
+        font-size: 32px;
+        letter-spacing: -1.3px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    body {
+        font-size: 14px;
+    }
+}
