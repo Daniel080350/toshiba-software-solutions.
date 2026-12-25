@@ -79,3 +79,160 @@ themeToggle.addEventListener("click", () => {
   applyTheme(nextTheme);
   localStorage.setItem("chiemela-portfolio-theme", nextTheme);
 });
+
+
+/* =========================================
+   TOSHIBA SOFTWARE SOLUTIONS
+   INTERACTIVE EXPERIENCE
+========================================= */
+
+// 1. Mouse-following lighting
+
+document.addEventListener("pointermove", function (event) {
+    if (event.pointerType === "touch") return;
+
+    document.documentElement.style.setProperty(
+        "--mouse-x",
+        event.clientX + "px"
+    );
+
+    document.documentElement.style.setProperty(
+        "--mouse-y",
+        event.clientY + "px"
+    );
+}, { passive: true });
+
+
+// 2. Scroll reveal animation
+
+const animatedElements = document.querySelectorAll(
+    ".hero-copy, .hero-art, .hero-bottom, " +
+    ".service-card, .project-card, .project-aside, " +
+    ".about-main, .about-side, .estimator, " +
+    ".contact-details, .contact-form, .intro-strip"
+);
+
+animatedElements.forEach(function (element) {
+    element.classList.add("motion-reveal");
+});
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    animatedElements.forEach(function (element) {
+        element.classList.add("visible");
+    });
+
+}
+
+
+// 3. Interactive card movement
+
+const interactiveCards = document.querySelectorAll(
+    ".service-card, .project-card, .project-aside"
+);
+
+interactiveCards.forEach(function (card) {
+
+    card.addEventListener("pointermove", function (event) {
+
+        if (event.pointerType !== "mouse") return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -3;
+        const rotateY = ((x - centerX) / centerX) * 3;
+
+        card.style.transform =
+            `perspective(900px) translateY(-7px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+    });
+
+    card.addEventListener("pointerleave", function () {
+        card.style.transform = "";
+    });
+
+});
+
+
+// 4. Touch feedback for mobile devices
+
+const touchElements = document.querySelectorAll(
+    ".btn, .service-card, .project-card, " +
+    ".theme-toggle, .cta, .whatsapp-link"
+);
+
+touchElements.forEach(function (element) {
+
+    element.addEventListener("touchstart", function () {
+        element.classList.add("tapped");
+    }, { passive: true });
+
+    element.addEventListener("touchend", function () {
+        setTimeout(function () {
+            element.classList.remove("tapped");
+        }, 180);
+    });
+
+    element.addEventListener("touchcancel", function () {
+        element.classList.remove("tapped");
+    });
+
+});
+
+
+// 5. Smooth movement when clicking navigation links
+
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+        const destination = document.querySelector(
+            link.getAttribute("href")
+        );
+
+        if (!destination) return;
+
+        event.preventDefault();
+
+        destination.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+});
+
+
+
+
