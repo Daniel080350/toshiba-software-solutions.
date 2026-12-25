@@ -1954,3 +1954,300 @@ html[data-theme="dark"] .github-link {
         to { opacity: 1; transform: translateY(0); }
     }
 }
+
+
+/* =========================================
+   TOSHIBA SOFTWARE SOLUTIONS
+   PREMIUM INTERACTIVE MOTION
+========================================= */
+
+/* Smooth movement throughout the website */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Cursor-following ambient light */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+
+    background: radial-gradient(
+        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(198, 158, 66, 0.12),
+        transparent 75%
+    );
+
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body:hover::before {
+        opacity: 1;
+    }
+}
+
+/* Hero artwork animation */
+
+.hero-art {
+    transform-style: preserve-3d;
+    animation: heroFloat 7s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Moving orbit rings */
+
+.orbit-a {
+    animation: orbitSpin 18s linear infinite;
+}
+
+.orbit-b {
+    animation: orbitSpin 25s linear infinite reverse;
+}
+
+@keyframes orbitSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Floating information cards */
+
+.float-card {
+    animation: floatingCard 5s ease-in-out infinite;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.float-time {
+    animation-delay: 1.2s;
+}
+
+@keyframes floatingCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Interactive cards */
+
+.service-card,
+.project-card,
+.project-aside,
+.about-main,
+.about-side,
+.contact-details,
+.contact-form,
+.estimator {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.4s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover,
+    .project-card:hover,
+    .project-aside:hover,
+    .about-main:hover,
+    .about-side:hover,
+    .contact-details:hover,
+    .contact-form:hover {
+        transform: translateY(-9px);
+        box-shadow: 0 25px 55px rgba(26, 75, 46, 0.15);
+    }
+}
+
+/* Gold light sweep across cards */
+
+.service-card::after,
+.project-card::after,
+.project-aside::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(218, 181, 99, 0.13),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover::after,
+    .project-card:hover::after,
+    .project-aside:hover::after {
+        left: 150%;
+    }
+}
+
+/* Buttons react when hovered */
+
+.btn,
+.cta,
+.theme-toggle,
+.whatsapp-link {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover,
+    .cta:hover,
+    .theme-toggle:hover,
+    .whatsapp-link:hover {
+        transform: translateY(-4px) scale(1.025);
+        box-shadow: 0 12px 28px rgba(170, 132, 49, 0.22);
+    }
+}
+
+.btn:active,
+.cta:active,
+.theme-toggle:active,
+.whatsapp-link:active {
+    transform: scale(0.96);
+}
+
+/* Navigation movement */
+
+nav a {
+    position: relative;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Animated section reveals */
+
+.motion-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.7,.2,1);
+}
+
+.motion-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Interactive tap feedback for phones */
+
+.tapped {
+    transform: scale(0.975) !important;
+    box-shadow: 0 12px 30px rgba(190, 151, 65, 0.2) !important;
+}
+
+/* Glowing TSS logo */
+
+.brand b,
+.core-mark {
+    transition:
+        transform 0.4s ease,
+        text-shadow 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .brand:hover b {
+        transform: rotate(-8deg) scale(1.12);
+        text-shadow: 0 0 18px rgba(206, 164, 77, 0.65);
+    }
+}
+
+/* Animated gradient headings */
+
+h1 em,
+h2 em {
+    background-size: 200% auto;
+    animation: goldFlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes goldFlow {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* Theme switching button */
+
+.theme-toggle {
+    cursor: pointer;
+}
+
+.theme-toggle:active {
+    transform: rotate(-5deg) scale(0.94);
+}
+
+/* Respect accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .motion-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
